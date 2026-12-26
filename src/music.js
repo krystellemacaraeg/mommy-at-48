@@ -146,3 +146,20 @@ export function toggleMusic() {
   if (au) au.muted = muted
   return muted
 }
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (au) au.pause()
+      if (ac && ac.state === 'running') ac.suspend()
+    } else if (!muted) {
+      if (au) au.play().catch(() => {})
+      if (ac && ac.state === 'suspended') ac.resume()
+    }
+  })
+
+  window.addEventListener('pagehide', () => {
+    if (au) au.pause()
+    if (ac && ac.state === 'running') ac.suspend()
+  })
+}
