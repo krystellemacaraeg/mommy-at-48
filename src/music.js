@@ -123,10 +123,21 @@ function playTrack(tr, loop, fadeIn = 0) {
 }
 
 export function playMusic() {
-  if (au || ac) return
+  if (au) {
+    au.currentTime = 0
+    au.muted = muted
+    au.play().catch(() => {})
+    return
+  }
+  if (ac) {
+    if (ac.state === 'suspended') ac.resume()
+    playTrack(canon(), true, 1.0)
+    return
+  }
   au = new Audio('/music.mp3')
   au.loop = true
   au.volume = 0.7
+  au.muted = muted
   au.play().catch(() => {
     au = null
     ensureAudio()
@@ -138,6 +149,14 @@ export function playFinaleMusic() {
   if (au && !au.error) return
   ensureAudio()
   playTrack(birthday(), false, 0)
+}
+
+export function resetMusic() {
+  stopMusic(0.3)
+  if (au) {
+    au.pause()
+    au.currentTime = 0
+  }
 }
 
 export function toggleMusic() {

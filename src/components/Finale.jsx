@@ -231,7 +231,7 @@ export default function Finale({ onReplay, onWish }) {
   }
 
   return (
-    <section className="fade-in fixed inset-0 z-20 overflow-y-auto text-center px-4 pt-16 sm:pt-20 pb-20 bg-[radial-gradient(circle_at_50%_10%,#fff8dc,#ffdbe9_42%,#e8d5ff)]">
+    <section className="fade-in fixed inset-0 z-20 overflow-y-auto overflow-x-hidden text-center px-4 pt-16 sm:pt-20 pb-20 bg-[radial-gradient(circle_at_50%_10%,#fff8dc,#ffdbe9_42%,#e8d5ff)]">
       {/* Festive bunting garland */}
       <Bunting />
 
@@ -242,8 +242,8 @@ export default function Finale({ onReplay, onWish }) {
       <div className="relative z-10 max-w-2xl mx-auto">
         {/* Heading with sparkles */}
         <div className="relative inline-block">
-          <Sparkle className="w-6 h-6 text-[#e6b86b] absolute -left-6 sm:-left-8 -right-5 sm:-right-7 top-2 animate-pulse" />
-          <Sparkle className="w-5 h-5 text-rose absolute -right-7 top-6 animate-pulse" />
+          <Sparkle className="w-6 h-6 text-[#e6b86b] absolute -left-6 sm:-left-8 top-2 animate-pulse" />
+          <Sparkle className="w-5 h-5 text-rose absolute -right-5 sm:-right-7 top-6 animate-pulse" />
           <h2 className="m-0 font-script text-5xl sm:text-7xl leading-none text-rose drop-shadow-[0_3px_18px_#fff]">
             {FINALE.headline}
           </h2>
@@ -318,9 +318,9 @@ export default function Finale({ onReplay, onWish }) {
           </div>
         </div>
 
-        <p className="font-script text-5xl sm:text-6xl text-rose mt-10 mb-5 inline-flex items-center gap-2.5 drop-shadow-[0_2px_10px_#fff]">
-          {FINALE.love}
-          <HeartIcon className="w-8 h-8" />
+        <p className="font-script text-5xl sm:text-6xl text-rose mt-10 mb-5 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 drop-shadow-[0_2px_10px_#fff]">
+          <span>{FINALE.love}</span>
+          <HeartIcon className="w-8 h-8 shrink-0" />
         </p>
 
         <div>

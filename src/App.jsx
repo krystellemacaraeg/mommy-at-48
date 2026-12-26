@@ -5,7 +5,7 @@ import Letter from './components/Letter'
 import Finale from './components/Finale'
 import Particles from './components/Particles'
 import { SoundIcon, SpinningFlower } from './components/Icons'
-import { playFinaleMusic, playMusic, toggleMusic } from './music'
+import { playFinaleMusic, playMusic, resetMusic, toggleMusic } from './music'
 
 export default function App() {
   const [scene, setScene] = useState('closed')
@@ -116,7 +116,10 @@ export default function App() {
       {scene === 'letter' && <Letter onNext={goFinale} />}
       {scene === 'finale' && (
         <Finale
-          onReplay={() => setScene('closed')}
+          onReplay={() => {
+            resetMusic()
+            setScene('closed')
+          }}
           onWish={() => setBurstKey((k) => k + 1)}
         />
       )}
