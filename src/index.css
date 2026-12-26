@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Great+Vibes&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-plum: #5b2a45;
+  --color-rose: #d6577f;
+  --color-blush: #ffd3e2;
+  --color-gold: #d9a84e;
+  --color-cream: #fff7ee;
+  --font-script: "Great Vibes", cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--color-plum);
+  font-family: var(--font-serif);
+  background:
+    radial-gradient(circle at 15% 8%, #fff0f5 0, transparent 45%),
+    radial-gradient(circle at 88% 90%, #e8d9ff 0, transparent 50%),
+    linear-gradient(180deg, #fff4f0, #ffdbe8 60%, #f3d9ff);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+.btn {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  padding: 0.8rem 1.9rem;
+  border-radius: 999px;
+  border: 1.5px solid #e3b866;
+  background: linear-gradient(#fffaf0, #ffdce9);
+  color: #7a2e53;
+  box-shadow: 0 8px 20px #d6577f44, inset 0 1px #fff;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 26px #d6577f66, inset 0 1px #fff;
+}
+.btn-pulse {
+  animation: btnpulse 2.6s ease-in-out infinite;
+}
+
+/* Spinning corner floral ornaments */
+.deco {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.48;
+  animation: spin 90s linear infinite;
+}
+.deco-rev { animation-direction: reverse; }
+
+/* Music box animations */
+.key-pulse { animation: keypulse 1.8s ease-in-out infinite; }
+.key-spin svg { animation: wind 2.2s ease-in-out; }
+.box-shake { animation: shake 1.6s ease-in-out; }
+
+.lid-3d {
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transition: transform 1.9s cubic-bezier(0.45, 0.05, 0.2, 1);
+}
+.lid-3d.is-open {
+  transform: rotateX(-180deg);
+}
+.lid-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+}
+.lid-back {
+  transform: rotateX(180deg);
+  background: repeating-linear-gradient(45deg, #fff4f7 0 13px, #ffe5ee 13px 26px);
+  box-shadow: inset 0 0 0 4px #f3cf86;
+}
+
+/* Garden life */
+.grow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scale(0);
+}
+.garden-open .grow {
+  animation: bloom 1.5s cubic-bezier(0.3, 1.3, 0.5, 1) var(--d, 0s) forwards;
+}
+.sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway var(--sd, 3.8s) ease-in-out infinite alternate;
+}
+.tw { opacity: 0; }
+.garden-open .tw {
+  animation: tw 2.6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+/* Butterflies */
+.bfly {
+  position: absolute;
+  width: 44px;
+  opacity: 0;
+  transition: opacity 1.4s 1.2s;
+  pointer-events: none;
+}
+.garden-open .bfly { opacity: 1; }
+.bfly svg {
+  display: block;
+  width: 100%;
+  animation: flap 0.24s ease-in-out infinite alternate;
+  filter: drop-shadow(0 2px 3px #0002);
+}
+.b1 { left: 8%; top: -6%; animation: fa 12s ease-in-out infinite; }
+.b2 { left: 70%; top: 6%; animation: fb 10s ease-in-out infinite -3s; }
+.b3 { left: 40%; top: -24%; animation: fc 14s ease-in-out infinite -6s; }
+.b4 { left: 85%; top: -30%; animation: fa 13s ease-in-out infinite -8s; }
+.b5 { left: 22%; top: 20%; animation: fb 11s ease-in-out infinite -2s; }
+
+/* Envelope */
+.env-glow {
+  animation: envglow 2.4s ease-in-out infinite;
+}
+.env-rise {
+  filter: drop-shadow(0 0 14px #fff) drop-shadow(0 0 26px #ffd27a);
+  transform: translateY(-195px) scale(1.85);
+}
+
+/* Polaroids */
+.polaroid {
+  position: relative;
+  background: #fff;
+  padding: 9px 9px 11px;
+  box-shadow: 0 10px 22px #6b2d4a45;
+  transform: rotate(var(--r, 0deg));
+  animation: drop 0.9s cubic-bezier(0.2, 1.2, 0.4, 1) var(--d, 0s) both,
+             bob var(--bob, 4s) ease-in-out calc(var(--d, 0s) + 0.9s) infinite alternate;
+  transition: box-shadow 0.25s;
+}
+.polaroid::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 58px;
+  height: 17px;
+  margin-left: -29px;
+  transform: rotate(-3deg);
+  background: #ffe6a877;
+  border: 1px solid #fff7;
+  box-shadow: 0 1px 2px #0002;
+}
+.polaroid:hover {
+  box-shadow: 0 16px 32px #d6577f77;
+  z-index: 2;
+}
+
+/* Letter & Finale reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1s, transform 1s;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.fade-in {
+  animation: fade 0.9s both;
+}
+
+@keyframes fade { from { opacity: 0; transform: translateY(16px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes btnpulse { 50% { box-shadow: 0 8px 30px #ffb94a99, inset 0 1px #fff; } }
+@keyframes wind { to { transform: rotateX(720deg); } }
+@keyframes keypulse { 50% { transform: scale(1.14) rotate(6deg); } }
+@keyframes shake {
+  0%, 100% { transform: none; }
+  8% { transform: rotate(-1.3deg) translateX(-2px); }
+  18% { transform: rotate(1.3deg) translateX(2px); }
+  28% { transform: rotate(-1.1deg); }
+  38% { transform: rotate(1.1deg); }
+  50% { transform: rotate(-0.7deg); }
+  62% { transform: rotate(0.7deg); }
+  78% { transform: rotate(-0.3deg); }
+}
+@keyframes bloom {
+  0% { transform: scale(0) rotate(-12deg); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+@keyframes sway { from { transform: rotate(-2.6deg); } to { transform: rotate(2.6deg); } }
+@keyframes tw { 0%, 100% { opacity: 0; transform: scale(0.4); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.3); } }
+@keyframes fa {
+  0%, 100% { transform: translate(0, 0) rotate(8deg); }
+  25% { transform: translate(90px, -65px) rotate(-14deg); }
+  50% { transform: translate(160px, -15px) rotate(14deg); }
+  75% { transform: translate(65px, -90px) rotate(-6deg); }
+}
+@keyframes fb {
+  0%, 100% { transform: translate(0, 0) rotate(-10deg); }
+  30% { transform: translate(-110px, -38px) rotate(12deg); }
+  60% { transform: translate(-48px, -95px) rotate(-12deg); }
+  80% { transform: translate(-140px, 0) rotate(8deg); }
+}
+@keyframes fc {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(95px, 55px) rotate(16deg); }
+  66% { transform: translate(-95px, 32px) rotate(-16deg); }
+}
+@keyframes envglow {
+  0%, 100% { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px #ffd27a); }
+  50% { filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px #ffcf6a); }
+}
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-45px) rotate(calc(var(--r) * 3)) scale(0.85); }
+  to { opacity: 1; transform: translateY(0) rotate(var(--r)) scale(1); }
+}
+@keyframes bob {
+  from { transform: translateY(0) rotate(var(--r)); }
+  to { transform: translateY(-7px) rotate(calc(var(--r) * -0.6)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deco, .sway, .bfly svg, .polaroid, .key-pulse, .btn-pulse { animation: none !important; }
+}
+
+/* Hanging polaroid clothesline (moves left to right) */
+.clothesline-track {
+  display: flex;
+  width: max-content;
+  animation: clothesline-ltr 55s linear infinite;
+}
+.clothesline-wrap:hover .clothesline-track {
+  animation-play-state: paused;
+}
+
+.rope {
+  height: 10px;
+  background:
+    repeating-linear-gradient(
+      -55deg,
+      #c6935f 0px,
+      #c6935f 7px,
+      #9c6b3b 7px,
+      #9c6b3b 12px,
+      #d7a976 12px,
+      #d7a976 16px
+    );
+  box-shadow: 0 5px 8px rgba(91, 42, 69, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.hanging-polaroid {
+  transform-origin: 50% 6px;
+  animation: gentle-sway var(--sd, 4.2s) ease-in-out var(--d, 0s) infinite alternate;
+}
+
+@keyframes clothesline-ltr {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0%); }
+}
+
+@keyframes gentle-sway {
+  from { transform: rotate(calc(var(--r, 2deg) - 1.5deg)); }
+  to { transform: rotate(calc(var(--r, 2deg) + 1.5deg)); }
+}
