@@ -78,7 +78,7 @@ export default function Polaroids({ onBack }) {
       return (
         <div
           key={`${copyKey}-${file}-${i}`}
-          className="relative flex flex-col items-center shrink-0 mx-5 sm:mx-7"
+          className="relative flex flex-col items-center shrink-0 mx-3 sm:mx-7"
           style={{ paddingTop: `${dropOffset}px` }}
         >
           {/* Clothespin overlapping the rope and top of polaroid */}
@@ -100,8 +100,8 @@ export default function Polaroids({ onBack }) {
             <span
               className={`block overflow-hidden bg-[#f3e6ec] ${
                 wide
-                  ? 'w-[260px] h-[180px] sm:w-[310px] sm:h-[215px]'
-                  : 'w-[170px] h-[180px] sm:w-[205px] sm:h-[215px]'
+                  ? 'w-[220px] h-[155px] sm:w-[310px] sm:h-[215px]'
+                  : 'w-[148px] h-[155px] sm:w-[205px] sm:h-[215px]'
               }`}
             >
               <img
@@ -160,7 +160,7 @@ export default function Polaroids({ onBack }) {
             &times;
           </button>
           <button
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white text-plum text-2xl cursor-pointer"
+            className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-plum text-2xl cursor-pointer"
             onClick={(e) => {
               e.stopPropagation()
               stepLB(-1)
@@ -180,7 +180,7 @@ export default function Polaroids({ onBack }) {
             />
           </figure>
           <button
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white text-plum text-2xl cursor-pointer"
+            className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-plum text-2xl cursor-pointer"
             onClick={(e) => {
               e.stopPropagation()
               stepLB(1)

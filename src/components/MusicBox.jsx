@@ -50,7 +50,7 @@ function SvgFlower({ cx = 0, cy = 0, r, petal, center = '#ffd35c', n = 6 }) {
 
 export default function MusicBox({ open, winding, showEnv, riseEnv, openEnv, onWind, onOpenEnv }) {
   return (
-    <div className={`relative w-[min(86vw,370px)] mt-28 ${open ? 'garden-open' : ''}`}>
+    <div className={`relative w-[min(78vw,370px)] sm:w-[370px] mt-16 sm:mt-28 mr-6 sm:mr-0 ${open ? 'garden-open' : ''}`}>
       <div className={winding ? 'box-shake' : ''}>
         {/* Lid + Garden viewport */}
         <div className="relative h-[148px] [perspective:1400px] [perspective-origin:50%_50%]">
@@ -241,7 +241,7 @@ export default function MusicBox({ open, winding, showEnv, riseEnv, openEnv, onW
           onClick={onWind}
           disabled={open || winding}
           aria-label="Wind the music box"
-          className={`absolute -right-12 bottom-7 w-16 h-20 border-0 bg-transparent p-0 cursor-pointer z-20 drop-shadow ${
+          className={`absolute -right-10 sm:-right-12 bottom-7 w-14 h-16 sm:w-16 sm:h-20 border-0 bg-transparent p-0 cursor-pointer z-20 drop-shadow ${
             !open && !winding ? 'key-pulse' : ''
           } ${winding ? 'key-spin' : ''}`}
         >

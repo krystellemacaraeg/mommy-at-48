@@ -242,9 +242,9 @@ export default function Finale({ onReplay, onWish }) {
       <div className="relative z-10 max-w-2xl mx-auto">
         {/* Heading with sparkles */}
         <div className="relative inline-block">
-          <Sparkle className="w-6 h-6 text-[#e6b86b] absolute -left-8 top-2 animate-pulse" />
+          <Sparkle className="w-6 h-6 text-[#e6b86b] absolute -left-6 sm:-left-8 -right-5 sm:-right-7 top-2 animate-pulse" />
           <Sparkle className="w-5 h-5 text-rose absolute -right-7 top-6 animate-pulse" />
-          <h2 className="m-0 font-script text-6xl sm:text-7xl leading-none text-rose drop-shadow-[0_3px_18px_#fff]">
+          <h2 className="m-0 font-script text-5xl sm:text-7xl leading-none text-rose drop-shadow-[0_3px_18px_#fff]">
             {FINALE.headline}
           </h2>
         </div>

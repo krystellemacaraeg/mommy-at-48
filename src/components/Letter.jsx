@@ -104,12 +104,12 @@ export default function Letter({ onNext }) {
             className="fade-in m-auto flex flex-col items-center gap-6 w-[min(94vw,580px)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <article className="relative w-full rounded-md bg-[linear-gradient(#fffdf8,#fff4ea)] px-7 sm:px-10 py-10 shadow-[0_28px_80px_#000a]">
+            <article className="relative w-full rounded-md bg-[linear-gradient(#fffdf8,#fff4ea)] px-5 sm:px-10 py-8 sm:py-10 shadow-[0_28px_80px_#000a]">
               <button
                 type="button"
                 onClick={() => setActiveIdx(null)}
                 aria-label="Close letter"
-                className="absolute -top-3.5 -right-3.5 w-10 h-10 rounded-full bg-white border border-[#e6b86b] text-plum text-xl shadow cursor-pointer hover:scale-105 transition"
+                className="absolute -top-2.5 -right-2.5 sm:-top-3.5 sm:-right-3.5 w-10 h-10 rounded-full bg-white border border-[#e6b86b] text-plum text-xl shadow cursor-pointer hover:scale-105 transition"
               >
                 &times;
               </button>
@@ -125,7 +125,7 @@ export default function Letter({ onNext }) {
               </h3>
 
               {activeLetter.body.map((p, i) => (
-                <p key={i} className="text-xl sm:text-[22px] leading-relaxed mb-3.5 font-medium">
+                <p key={i} className="text-lg sm:text-[22px] leading-relaxed mb-3.5 font-medium">
                   {p}
                 </p>
               ))}

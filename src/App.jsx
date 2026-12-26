@@ -66,7 +66,7 @@ export default function App() {
       {isBoxScene && (
         <main className="relative z-10 min-h-dvh flex flex-col items-center justify-center px-4 py-8">
           <h1
-            className={`font-script text-3xl sm:text-4xl text-center text-rose sm:whitespace-nowrap m-0 mb-2 drop-shadow-[0_2px_14px_#fff] transition-opacity duration-700 ${
+            className={`font-script text-[1.9rem] leading-tight sm:text-4xl text-center text-rose sm:whitespace-nowrap m-0 mb-2 px-2 drop-shadow-[0_2px_14px_#fff] transition-opacity duration-700 ${
               boxOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
             }`}
           >
@@ -84,7 +84,7 @@ export default function App() {
           />
 
           <p
-            className={`sm:whitespace-nowrap text-center text-xl sm:text-2xl italic font-medium mt-7 min-h-[3.2em] drop-shadow-[0_1px_10px_#fff] transition-opacity duration-700 ${
+            className={`sm:whitespace-nowrap text-center text-lg sm:text-2xl italic font-medium mt-6 sm:mt-7 min-h-[3.2em] px-2 drop-shadow-[0_1px_10px_#fff] transition-opacity duration-700 ${
               scene === 'open' || scene === 'return' ? 'opacity-100' : 'opacity-0'
             }`}
           >
