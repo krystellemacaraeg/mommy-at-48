@@ -44,7 +44,7 @@ export default function App() {
   const glowOn = scene === 'open' || scene === 'return'
 
   return (
-    <div className="relative min-h-dvh">
+    <div className="relative min-h-dvh overflow-x-hidden">
       <Particles glowOn={glowOn} confettiBurst={burstKey} rainSeconds={scene === 'finale' ? 9 : 0} />
 
       {/* Background Spinning Floral Decorations */}

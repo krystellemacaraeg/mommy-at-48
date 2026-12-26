@@ -17,6 +17,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
   margin: 0;
   min-height: 100dvh;
@@ -27,7 +33,6 @@ body {
     radial-gradient(circle at 88% 90%, #e8d9ff 0, transparent 50%),
     linear-gradient(180deg, #fff4f0, #ffdbe8 60%, #f3d9ff);
   background-attachment: fixed;
-  overflow-x: hidden;
 }
 
 .btn {
